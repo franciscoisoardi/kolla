@@ -19,6 +19,10 @@ abstract class kolla_comp_opciones extends kolla_comp_encuesta
         $nombre = $this->get_pregunta_nombre();
 
         echo "<label for='{$metadatos['id_html_componente']}' id='{$metadatos['id_html_label']}' class='mb-2 fw-semibold'>{$nombre}</label>";
+        
+        if ($metadatos['expandir_ayuda'] && isset($metadatos['ayuda'])) {
+            echo "<div class='col-sm-12 help-block fst-italic fs-6 fw-light'><i class='bi bi-question-octagon'></i> $metadatos[ayuda]</div>";
+        }
 
         $html =  $this->get_pre($metadatos['id_html_componente']);
         

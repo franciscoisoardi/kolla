@@ -39,8 +39,7 @@ class builder_base implements vista_builder
     protected $preguntas_con_opcion_exclusiva = [];
     protected $localidad = '';
     protected $localidad_cp = null;
-    protected $es_publica = false;
-
+    protected $componente_actual = null;
     const ENCUESTA_PREINSCRIPCION = 8;
     
     public function set_paginacion($paginar, $lista_pags)
@@ -66,11 +65,6 @@ class builder_base implements vista_builder
     public function set_plantilla_css($plantilla)
     {
         $this->plantilla_css = $plantilla;
-    }
-
-    public function set_es_publica($es_publica)
-    {
-        $this->es_publica = $es_publica;
     }
 
     public function puede_volver()
@@ -146,7 +140,7 @@ class builder_base implements vista_builder
             $version = toba::proyecto()->get_version();
 
             echo "
-                <footer class='bg-light text-center text-muted py-2 mt-3'>
+                <footer class='bg-light text-center text-muted py-2 mt-auto fixed-bottom'>
                     <div class='container'>
                         <div class='d-flex justify-content-center align-items-center'>
                         <img src='$logo_src_img' alt='SIU Kolla' width='25' height='25' class='me-2'>
@@ -181,8 +175,13 @@ class builder_base implements vista_builder
         
         echo "<div class='form-actions'>"; // Abro acciones
 
-        if (!($this instanceof builder_externos) && !$this->es_publica) {
-            $this->html_boton_cerrar();
+        if (!($this instanceof builder_externos)) {
+            if ($this->puede_volver()) { // Viene de un acceso directo
+                $url = toba::vinculador()->get_url(null, '200000026');
+                $this->html_boton_volver($url, 'volver');
+            } else {
+                $this->html_boton_volver(null, 'volver');
+            }
         }
 
         if ($this->puede_guardar) {
@@ -395,7 +394,7 @@ class builder_base implements vista_builder
         echo "<div class='form-group mb-4 ".($metadatos['hay_error'] ? 'error' : '')."' id='item_pregunta_{$metadatos['encuesta_definicion']}'>";
         
         $identificador = explode('_', $metadatos['id_html_componente']);
-
+        $this->componente_actual = $metadatos['componente'];
         switch ($metadatos['componente']) :
             case 'fecha_calculo_anios':
                 $this->preg_calculo_anios[] = [
@@ -443,10 +442,12 @@ class builder_base implements vista_builder
 	{
 		echo '</div>'; // class='controls'
         
-        if ($expandir_ayuda && isset($ayuda)) {
-            echo "<div class='col-sm-12 help-block fst-italic fs-6 fw-light'><i class='bi bi-question-octagon'></i> {$ayuda}</div>";
-        }
-        
+		if($this->componente_actual != 'radio'){
+		    if ($expandir_ayuda && isset($ayuda)) {
+		        echo "<div class='col-sm-12 help-block fst-italic fs-6 fw-light'><i class='bi bi-question-octagon'></i> $ayuda</div>";
+		    }
+		}
+		
         echo '</div>'; // id='item_pregunta'
 	}
 
@@ -522,16 +523,6 @@ class builder_base implements vista_builder
 
         echo "<a id='btn-volver' class='btn btn-light float-start' $action name='$name'>Volver</a>";
 	}
-
-    protected function html_boton_cerrar()
-    {
-        echo "<button type='button'
-                    id='btn-cerrar'
-                    class='btn btn-light float-start'
-                    onclick=\"if (confirm('Est&aacute; por salir del formulario de encuesta sin confirmar las respuestas. &iquest;Desea continuar?')) { window.close(); }\">
-                    Cerrar
-                </button>";
-    }
 
 	protected function html_encuestas_predefinidas_js()
 	{
