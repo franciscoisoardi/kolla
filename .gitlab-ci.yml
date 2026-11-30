@@ -1,0 +1,31 @@
+# https://gist.github.com/carlallen/781a3e40247cff021a7e77de5fb81a47
+# https://gitlab.com/gitlab-org/gitlab/-/issues/389577
+docker-build:
+  image: docker:29
+  stage: build
+  services:
+    - docker:29-dind
+  tags:
+    - docker-v2
+  variables:
+    FF_NETWORK_PER_BUILD: 1
+    DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+    DOCKER_REGISTRY_CACHE: $CI_REGISTRY_IMAGE/build-cache:$CI_COMMIT_REF_SLUG
+  before_script:
+    - docker buildx create --driver=docker-container --name=buildkit-builder --use
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  script:
+    - docker buildx build
+      -f docker/Dockerfile
+      --build-context=src_dir=.
+      --target prod
+      --tag $DOCKER_IMAGE_NAME
+      --cache-from type=registry,ref=$DOCKER_REGISTRY_CACHE
+      --cache-to type=registry,ref=$DOCKER_REGISTRY_CACHE
+      --push
+      --provenance false
+      docker
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      when: always
+    - when: manual

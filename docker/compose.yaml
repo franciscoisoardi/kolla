@@ -1,0 +1,35 @@
+include:
+  - path:
+      - env/${KOLLA_ENV}/compose.yaml
+
+services:
+
+  kolla-postgres:
+    image: ${KOLLA_POSTGRES_IMAGE}
+    pull_policy: always
+    restart: unless-stopped
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      PGTZ: America/Argentina/Buenos_Aires
+      LANG: es_AR.UTF-8
+      LANGUAGE: es_AR:es
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - kolla-postgres:/var/lib/postgresql/data
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        localedef -i es_AR -c -f UTF-8 -A /usr/share/locale/locale.alias es_AR.UTF-8
+        docker-entrypoint.sh postgres
+
+  kolla-memcached:
+    image: memcached:1.6.39-alpine
+    pull_policy: always
+    restart: unless-stopped
+    environment:
+      MEMCACHED_MAX_ITEM_SIZE: 3145728
+
+volumes:
+  kolla-postgres:
+  kolla-comprobantes-images:

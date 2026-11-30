@@ -1,0 +1,115 @@
+#!/usr/bin/env php
+<?php
+
+if (!file_exists(__DIR__.'/../vendor/autoload.php')) {
+	die("Error, no se ejecuto el comando 'composer install' \n");
+}else {
+	require __DIR__.'/../vendor/autoload.php';
+}
+
+use Monolog\Formatter\LineFormatter;
+use Monolog\Handler\StreamHandler;
+use Monolog\Logger;
+use SIU\Instalador\Factory;
+
+$proyectoDir = realpath(__DIR__.'/..');
+
+$configuracion = new SIU\Kolla\Instalador\Configuracion($proyectoDir);
+$factory = new Factory($configuracion);
+
+// Log to file
+$logger = new Logger('MAIN');
+$handler = new StreamHandler($factory->getContainer()['log-file'], Logger::DEBUG, true, 0666);
+$handler->setFormatter(new LineFormatter(null, null, false, true));
+$logger->pushHandler($handler);
+
+Factory::setLogger($logger);
+
+// stdout handler
+$loggerstd = new Logger('MAIN');
+$handler = new StreamHandler('php://stdout', Logger::DEBUG);
+$handler->setFormatter(new LineFormatter("%message%\n", null, false, true));
+$loggerstd->pushHandler($handler);
+
+Factory::setLoggerStdOut($loggerstd);
+
+// acá es el punto de personalización de cosas de Factory
+
+$worflowInstalacion = new \SIU\Kolla\Instalador\Workflow\InstalacionKolla($factory);
+$cmdInstalar = new \SIU\Instalador\Consola\ComandoInstalar();
+$cmdInstalar->setWorkflow($worflowInstalacion);
+
+$worflowActualizacion = new \SIU\Kolla\Instalador\Workflow\ActualizacionKolla($factory);
+$cmdActualizar = new \SIU\Instalador\Consola\ComandoActualizar();
+$cmdActualizar->setWorkflow($worflowActualizacion);
+
+$worflowPermisos = new \SIU\Kolla\Instalador\Workflow\PermisosKolla($factory);
+$cmdPermisos = new \SIU\Instalador\Consola\ComandoPermisosSimple();
+$cmdPermisos->setWorkflow($worflowPermisos);
+
+$worflowMantenimiento = new \SIU\Instalador\Toba\Workflow\Mantenimiento($factory);
+$cmdMantenimiento = new \SIU\Instalador\Consola\ComandoMantenimiento();
+$cmdMantenimiento->setWorkflow($worflowMantenimiento);
+
+$worflowVerificar = new \SIU\Instalador\Toba\Workflow\Verificar($factory);
+$cmdVerificar = new \SIU\Instalador\Consola\ComandoVerificar();
+$cmdVerificar->setWorkflow($worflowVerificar);
+
+$worflowInstalacionDocker = new \SIU\Kolla\Instalador\Workflow\InstalacionEnDockerKolla($factory);
+$cmdInicializarDB = new \SIU\Instalador\Consola\ComandoDockerDbInicializar();
+$cmdInicializarDB->setWorkflow($worflowInstalacionDocker);
+
+$cmdActualizarDB = new \SIU\Instalador\Consola\ComandoDockerDbActualizar();
+$cmdActualizarDB->setWorkflow($worflowInstalacionDocker);
+
+$worflowOptimizar = new \SIU\Instalador\Toba\Workflow\Optimizar($factory);
+$cmdOptimizar = new \SIU\Instalador\Consola\ComandoOptimizar();
+$cmdOptimizar->setWorkflow($worflowOptimizar);
+
+$worflowDesinstalacion = new \SIU\Instalador\Toba\Workflow\Desinstalacion($factory);
+$cmdDesinstalar = new \SIU\Instalador\Consola\ComandoDesinstalar();
+$cmdDesinstalar->setWorkflow($worflowDesinstalacion);
+
+$worflowVarsEnv = new \SIU\Instalador\Toba\Workflow\VariablesEntorno($factory);
+$cmdVarsEnv = new \SIU\Instalador\Consola\ComandoVariablesEntorno();
+$cmdVarsEnv->setWorkflow($worflowVarsEnv);
+
+$worflowCrearBasePrueba = new \SIU\Instalador\Toba\Workflow\CrearBasePrueba($factory);
+$cmdCrearBasePrueba = new \SIU\Instalador\Consola\ComandoCrearBasePrueba();
+$cmdCrearBasePrueba->setWorkflow($worflowCrearBasePrueba);
+
+$worflowVerificarUsuarioArai = new \SIU\Kolla\Instalador\Workflow\VerificarUsuariosArai($factory);
+$cmdValidarUsuarioArai = new \SIU\Kolla\Instalador\Consola\ComandoVerificarUsuariosArai();
+$cmdValidarUsuarioArai->setWorkflow($worflowVerificarUsuarioArai);
+
+$worflowExportarInstalacion = new \SIU\Kolla\Instalador\Workflow\ExportarInstalacionKolla($factory);
+$cmdExportarInstalacion = new \SIU\Instalador\Consola\ComandoExportarInstalacion();
+$cmdExportarInstalacion->setWorkflow($worflowExportarInstalacion);
+
+$worflowReconfigurar = new \SIU\Instalador\Toba\Workflow\Reconfiguracion($factory);
+$cmdReconfigurar = new \SIU\Instalador\Consola\ComandoReconfigurar();
+$cmdReconfigurar->setWorkflow($worflowReconfigurar);
+
+$worflowBase = new \SIU\Instalador\Generico\Workflow\Base($factory);
+$cmdBaseAnonimizar = new \SIU\Instalador\Consola\ComandoBaseAnonimizar();
+$cmdBaseAnonimizar->setWorkflow($worflowBase);
+
+$app = new \SIU\Instalador\Consola\Aplicacion($configuracion->getProyectoNombre(), $configuracion->getProyectoVersion());
+
+$app->add($cmdInstalar);
+$app->add($cmdActualizar);
+$app->add($cmdPermisos);
+$app->add($cmdMantenimiento);
+$app->add($cmdVerificar);
+$app->add($cmdInicializarDB);
+$app->add($cmdActualizarDB);
+$app->add($cmdOptimizar);
+$app->add($cmdDesinstalar);
+$app->add($cmdVarsEnv);
+$app->add($cmdCrearBasePrueba);
+$app->add($cmdExportarInstalacion);
+$app->add($cmdReconfigurar);
+$app->add($cmdBaseAnonimizar);
+$app->add($cmdValidarUsuarioArai);
+
+$app->run();

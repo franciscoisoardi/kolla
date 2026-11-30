@@ -1,0 +1,35 @@
+{
+    "kolla": {
+	"int_guarani_persona": {
+	    "usuario": "mask.get_username()",
+	    "apellido": "mask.rand_apellido(apellido)",
+	    "nombres": "mask.rand_nombre(nombres)",
+	    "nro_documento": "mask.rand_dni(1000000, 99000000)",
+	    "fecha_nacimiento": "mask.rand_fecha(fecha_nacimiento::date, 2000)",
+	    "email": "mask.set_text('usuario@dominio.edu.ar')"
+	},
+	"int_persona": {
+	    "usuario": "mask.get_username()",
+	    "apellidos": "mask.rand_apellido(apellidos)",
+	    "nombres": "mask.rand_nombre(nombres)",
+	    "nro_documento": "mask.rand_dni(1000000, 99000000)",
+	    "fecha_nac": "mask.rand_fecha(fecha_nac::date, 2000)",
+	    "email": "mask.set_text('usuario@dominio.edu.ar')"
+	},
+	"sge_encuestado": {
+	    "usuario": "mask.get_username()",
+	    "apellidos": "mask.rand_apellido(apellidos)",
+	    "nombres": "mask.rand_nombre(nombres)",
+	    "documento_numero": "mask.rand_dni(1000000, 99000000)",
+	    "fecha_nacimiento": "mask.rand_fecha(fecha_nacimiento::date, 2000)",
+	    "email": "mask.set_text('usuario@dominio.edu.ar')",
+	    "imagen_perfil_nombre": "mask.set_text('')",
+	    "imagen_perfil_bytes": "mask.set_text('')::bytea"
+	},
+	"sge_elemento": {
+	    "descripcion": "mask.get_username()",
+	    "elemento_externo": "mask.rand_nombre(elemento_externo)",
+	    "url_img": "mask.set_text('')"
+	}
+    }
+}

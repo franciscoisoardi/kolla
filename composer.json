@@ -1,0 +1,46 @@
+{
+    "name": "siu/kolla",
+    "description": "Módulo de Gestión de Encuestas",
+    "repositories": [{
+        "type": "composer",
+        "url": "https://satis.siu.edu.ar",
+	    "exclude": ["siu-toba/framework", "siu-toba/rest"]
+    }],
+    "require": {
+        "php": ">=8.1 <8.2",
+        "siu-toba/framework": "~3.4.10",
+        "siu-toba/jwt-util": "~1.0.0",
+        "tecnickcom/tcpdf": "~6.10.0",
+        "siu/instalador": "~3.1.0",
+        "siu/anonimizador": "~2.0.0",
+        "siu/toba-db": "~1.1.0",
+        "monolog/monolog": "^3.5",
+        "siu/arai-cli": "~4.0.0",
+        "siu/manejador-salida-bootstrap": "~1.4.0",
+        "bacon/bacon-qr-code": "~3.0.0",
+        "robmorgan/phinx": "^0.14",
+        "psr/simple-cache": "^2.0",
+        "opis/json-schema": "^2.6"
+    },
+    "config" : {
+        "bin-dir": "./bin"
+    },
+    "autoload": {
+        "psr-4": {
+            "": "src",
+            "SIU\\Kolla\\php\\": "php"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "composer run-script post-install-cmd -d ./vendor/siu-toba/framework/",
+            "composer run-script post-install-cmd -d ./vendor/siu/manejador-salida-bootstrap/"
+        ],
+        "post-update-cmd": [
+            "composer run-script post-install-cmd -d ./vendor/siu-toba/framework/",
+            "composer run-script post-install-cmd -d ./vendor/siu/manejador-salida-bootstrap/"
+        ]
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

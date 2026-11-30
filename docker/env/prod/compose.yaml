@@ -1,0 +1,50 @@
+services:
+
+  kolla:
+    build:
+      dockerfile: Dockerfile
+      context: ../..
+      additional_contexts:
+        src_dir: ../../..
+      tags:
+        - ${KOLLA_IMAGE}
+      target: prod
+    image: ${KOLLA_IMAGE}
+    restart: unless-stopped
+    env_file:
+      - config.env
+      - path: config.local.env
+        required: false
+    volumes:
+      - kolla-comprobantes-images:/usr/local/app/www/img/comprobantes
+    ports:
+      - "8080:8080"
+
+  kolla-crear-bd:
+    extends:
+      service: kolla
+    ports: !reset null
+    restart: "no"
+    entrypoint: ["/bin/bash", "-c"]
+    command: ["crear-bd.sh"]
+  
+  kolla-exportar-bd:
+    extends:
+      service: kolla
+    image: ${KOLLA_IMAGE_ANTERIOR}
+    restart: "no"
+    entrypoint: ["/bin/bash", "-c"]
+    ports: !reset null
+    volumes: !override
+      - ${KOLLA_DIR_EXPORT}:/tmp/exportar
+    command: ["exportar-bd.sh"]
+
+  kolla-actualizar-bd:
+    extends:
+      service: kolla
+    ports: !reset null
+    restart: "no"
+    entrypoint: ["/bin/bash", "-c"]
+    volumes: !override
+      - ${KOLLA_DIR_EXPORT}:/tmp/exportar
+    command: ["actualizar-bd.sh"]

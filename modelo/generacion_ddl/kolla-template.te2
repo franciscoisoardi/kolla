@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<EXPORT>
+<USERTEMPLATES>
+<SERVERS>
+<SERVER>
+<DATABASEID>500</DATABASEID>
+<TEMPLATES>
+<TEMPLATE>
+<NAME>CreateIndex</NAME>
+<ID>13</ID>
+<GUID>{AE1B8A49-2468-4642-A391-BDCE49084EF2}</GUID>
+<CAPTION></CAPTION>
+<PACKAGEGUID>{00000000-0000-0000-0000-000000000000}</PACKAGEGUID>
+<ENABLED>1</ENABLED>
+<LEVEL>3</LEVEL>
+<IDPARENT>0</IDPARENT>
+<VALUE><![CDATA["-- ##ARCHIVO##%indexname%##"+cr+ 
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+"-- SIU-Tehuelche 4"+cr+
+"-- Versión 4.0 "+cr+
+"-- Tabla: %tablename%"+cr+
+"-- Indice: %indexname%"+cr+
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+cr+
+"-- DROP INDEX %Indexname%;"+cr+
+"CREATE "+if(unique, "UNIQUE ", "")+
+"INDEX %Indexname% ON "+macro(GetSchema)+"%TableName% ("+
+iff(Index.ExprType, IndexExpr, ForIndexCol( "", "", colname, ",", ""))+")"+
+iff(Empty(Index.Filter), "", " where "+Index.Filter)+
+iff(not Empty(IndexTablespace),cr+" TABLESPACE "+IndexTablespace,"")+
+";"+cr+ShowMessage(" - index %c5%%Indexname%%c5% for table %c5%%tablename%%c5%")
+]]></VALUE>
+<LANGUAGE>0</LANGUAGE>
+<LANGUAGEWIN>---</LANGUAGEWIN>
+<CATEGORY>2</CATEGORY>
+<MAINSCRIPT>0</MAINSCRIPT>
+<EVENTSCRIPTTYPE>0</EVENTSCRIPTTYPE>
+<DESCRIPTION><![CDATA[]]></DESCRIPTION>
+<AUTHOR></AUTHOR>
+<COMPANY></COMPANY>
+<VERSION></VERSION>
+<CREATED><DATE>10/5/2018</DATE><TIME>10:40:01</TIME></CREATED>
+<MODIFIED><DATE>10/16/2018</DATE><TIME>0:00:00</TIME></MODIFIED>
+</TEMPLATE>
+<TEMPLATE>
+<NAME>RefIntegrity</NAME>
+<ID>14</ID>
+<GUID>{D88BFE56-73CC-4688-9BD7-F5E908456A00}</GUID>
+<CAPTION></CAPTION>
+<PACKAGEGUID>{00000000-0000-0000-0000-000000000000}</PACKAGEGUID>
+<ENABLED>1</ENABLED>
+<LEVEL>3</LEVEL>
+<IDPARENT>0</IDPARENT>
+<VALUE><![CDATA[{(lRelParUpdDekl or lRelParDelDekl or lRelParNone) and Childtable.Generate}
+-- ##ARCHIVO##@if(not empty(fRelName),fRelName,"fk_%childtablename%_%parenttablename%")##
+-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-- SIU-Tehuelche 4
+-- Versión 4.0
+-- Tabla: %childtablename%
+-- FK: @if(not empty(fRelName),fRelName,"fk_%childtablename%_%parenttablename%")
+-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+-- DROP INDEX i@if(not empty(fRelName),fRelName +";","fk_%childtablename%_%parenttablename%;")
+CREATE INDEX i@if(not empty(fRelName),fRelName,"fk_%childtablename%_%parenttablename%") ON @macro(GetChildTableSchema) %childtablename%@ForRelPK(" (", "", PkChildName, ",", ")");
+
+-- ALTER TABLE @macro(GetChildTableSchema)%childtablename% DROP CONSTRAINT @if(not empty(fRelName),fRelName +";","fk_%childtablename%_%parenttablename%;") 
+ALTER TABLE @macro(GetChildTableSchema)%childtablename% %cr%%tb%ADD CONSTRAINT @if(not empty(fRelName),fRelName,"fk_%childtablename%_%parenttablename%") FOREIGN KEY (@ForRelPk("","",PkChildName,",","")) %cr%%tb%REFERENCES @macro(GetParentTableSchema)%parenttablename% (@ForRelPk("","",PkParentName,",",""))@macro(RefIntMatchType)@if(lRelParDelRestDekl, " ON DELETE RESTRICT" , "")@if(lRelParDelCascDekl, " ON DELETE CASCADE" , "")@if(lRelParDelSetNullDekl, " ON DELETE SET NULL" , "")@if(lRelParDelSetDefaultDekl, " ON DELETE SET DEFAULT" , "")@macro(RefIntOptions)%cr%%cr%
+]]></VALUE>
+<LANGUAGE>0</LANGUAGE>
+<LANGUAGEWIN>---</LANGUAGEWIN>
+<CATEGORY>2</CATEGORY>
+<MAINSCRIPT>0</MAINSCRIPT>
+<EVENTSCRIPTTYPE>0</EVENTSCRIPTTYPE>
+<DESCRIPTION><![CDATA[]]></DESCRIPTION>
+<AUTHOR></AUTHOR>
+<COMPANY></COMPANY>
+<VERSION></VERSION>
+<CREATED><DATE>10/5/2018</DATE><TIME>10:42:01</TIME></CREATED>
+<MODIFIED><DATE>12/3/2018</DATE><TIME>0:00:00</TIME></MODIFIED>
+</TEMPLATE>
+<TEMPLATE>
+<NAME>CreateDatabase</NAME>
+<ID>15</ID>
+<GUID>{B325E458-09FE-41B9-9A63-0698F6B3DBBC}</GUID>
+<CAPTION></CAPTION>
+<PACKAGEGUID>{00000000-0000-0000-0000-000000000000}</PACKAGEGUID>
+<ENABLED>1</ENABLED>
+<LEVEL>3</LEVEL>
+<IDPARENT>0</IDPARENT>
+<VALUE><![CDATA[/*
+SIU-Tehuelche
+
+Creado:		%createddate%
+Modificado:	%modifieddate%
+Modelo:		%modelname%
+Versión:		%version%
+*/
+@Script(SetQuotes)
+{lBeforeScript}
+%BeforeScript%
+{lDropTriggerGener}
+@ShowMessage("Drop Referential Integrity Triggers")
+@template(DropTriggers)
+{lDropTriggersListGener}
+@ShowMessage("Drop User-Defined Triggers")
+@template(DropTriggersList)
+{lDropTrigFunc}
+@ShowMessage("Drop Trigger Functions")
+@template(DropTrigFunctions)
+{lDropDomainGener}
+@showmessage("Drop Domains")
+@template(DropDomains)
+{lDropUserTypesGener}
+@showmessage("Drop User-Defined Types")
+@template(DropUserTypes)
+{lDropUserTypesProcGener}
+@showmessage("Drop User-Defined Type Functions")
+@template(DropUserTypesProc)
+{lDropAggregates}
+@ShowMessage("Drop Aggregates")
+@template(DropAggregates)
+{lDropProceduresGener}
+@ShowMessage("Drop Procedures")
+@template(DropProcedures)
+{lDropRules}
+@ShowMessage("Drop Rules")
+@template(DropRules)
+{lDropViewsGener}
+@ShowMessage("Drop Views")
+@template(DropViews)
+{lDropIndexGener}
+@ShowMessage("Drop Indexes")
+@template(DropIndexs)
+{lDropTableGener}
+@showmessage("Drop Tables")
+@template(DropTables)
+{LDropSeq}
+@showmessage("Drop Sequences")
+@template(DropSequences)
+{lDropSchema}
+@showmessage("Drop Schemas")
+@template(DropSchemas)
+{lSchemaGener}
+@showmessage("Create Schemas")
+@template(CreateSchemas)
+{lDomainGener}
+@showmessage("Create Domains")
+@template(CreateDomains)
+{lUserTypesProcGener}
+@showmessage("Create User-Defined Type Functions")
+@template(CreateUserTypesProc)
+{lUserTypesGener}
+@showmessage("Create User-Defined Types")
+@template(CreateUserTypes)
+{LSeqGener}
+@showmessage("### Secuencias ###")
+@template(CreateSequences)
+{lTableGener}
+@ShowMessage("### Tablas ###")
+@template(CreateTables)
+{lEntityOthers}
+@showmessage("Create Tab 'Others' for Selected Tables")
+@macro(CreateTableOthers)
+{lAlterKeysGener}
+@ShowMessage("### Claves Alternativas ###")
+@template(CreateAlterKeys)
+{lIndexGener}
+@ShowMessage("### Indices ###")
+@template(CreateIndexs)
+{lRefIntegGener}
+@ShowMessage("### Foreign Keys ###")
+@template(RefIntegritys)
+{lProceduresGener}
+@ShowMessage("### Procedures ###")
+@template(CreateProcedures)
+{lAggregatesGener}
+@ShowMessage("### Aggregates ###")
+@template(CreateAggregates)
+{lViewsGener}
+@ShowMessage("### Views ###")
+@template(CreateViews)
+{lRulesGener}
+@ShowMessage("### Rules ###")
+@template(CreateRules)
+{lTriggersGener}
+@ShowMessage("Create Referential Integrity Triggers")
+@template(CreateTriggers)
+{lTrigFuncGener}
+@ShowMessage("Create Trigger Functions")
+@template(CreateTrigFunctions)
+{lTriggersUserGener}
+@ShowMessage("Create User-Defined Triggers")
+@template(CreateTriggersList)
+{lRoleGener}
+@ShowMessage("### Groups ###")
+@template(CreateGroup)
+/*{lUserGener}
+@ShowMessage("### Users ###")
+@ScriptProc(CreateUser,Main)*/
+{lUserToRoleGener}
+@ShowMessage("Add Users To Groups")
+@template(GrantUserToGroup)
+{lRolePermissGener}
+@ShowMessage("Create Group Permissions")
+@template(CreateRolePermission)
+{lUserPermissGener}
+@ShowMessage("Create User Permissions")
+@template(CreateUserPermission)
+{lDescriptions}
+@showmessage("### Comentarios de Tablas ###")
+@macro(CreateTableComments)
+@showmessage("### Comentarios de Columnas ###")
+@macro(CreateColumnComments)
+@showmessage("Create Comment on Domains and Types")
+@macro(CreateDomainComments)
+@showmessage("### Comentarios de Indices ###")
+@macro(CreateIndexComments)
+{lAfterScript}
+%AfterScript%
+{true}
+@template(UserTempl)
+{true}
+@ShowMessage("")
+@ShowMessage("Finalizado!!!")
+]]></VALUE>
+<LANGUAGE>0</LANGUAGE>
+<LANGUAGEWIN>---</LANGUAGEWIN>
+<CATEGORY>2</CATEGORY>
+<MAINSCRIPT>0</MAINSCRIPT>
+<EVENTSCRIPTTYPE>0</EVENTSCRIPTTYPE>
+<DESCRIPTION><![CDATA[]]></DESCRIPTION>
+<AUTHOR></AUTHOR>
+<COMPANY></COMPANY>
+<VERSION></VERSION>
+<CREATED><DATE>10/5/2018</DATE><TIME>10:42:56</TIME></CREATED>
+<MODIFIED><DATE>10/5/2018</DATE><TIME>0:00:00</TIME></MODIFIED>
+</TEMPLATE>
+<TEMPLATE>
+<NAME>CreateTable</NAME>
+<ID>16</ID>
+<GUID>{75DFA0CD-A037-4CB3-8276-8A150A419660}</GUID>
+<CAPTION></CAPTION>
+<PACKAGEGUID>{00000000-0000-0000-0000-000000000000}</PACKAGEGUID>
+<ENABLED>1</ENABLED>
+<LEVEL>3</LEVEL>
+<IDPARENT>0</IDPARENT>
+<VALUE><![CDATA[ShowMessage(" - Tabla %c5%%tablename%%c5%")+
+cr+cr+
+forcol("","",iff(type="Serial",
+"-- ##ARCHIVO##%tablename%_seq##"+cr+
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+"-- SIU-Tehuelche"+cr+
+"-- Versión 4.0"+cr+
+"-- Tabla: %tablename%"+cr+
+"-- Secuencia: %tablename%_seq"+cr+
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+"-- DROP SEQUENCE %tablename%_seq;"+cr+
+"CREATE SEQUENCE %tablename%_seq START 1;%cr%",""),"","")+
+cr+cr+
+
+"-- ##ARCHIVO##%tablename%##"+cr+
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+"-- SIU-Tehuelche 4"+cr+
+"-- Versión 4.0"+cr+
+"-- Tabla: %tablename%"+cr+
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+cr+
+"-- DROP "+if(lTempTable,"TEMPORARY ","")+"TABLE IF EXISTS "+macro(GetSchema)+"%tablename%;"+
+cr+
+"CREATE "+if(lTempTable,"TEMPORARY ","")+" TABLE "+macro(GetSchema)+"%tablename%%cr%("+
+forcol("","",
+  cr+tb+"%ColName%"+
+  iff(type="Serial"," INTEGER NOT NULL DEFAULT nextval('%tablename%_seq'::text) ","")+
+  iff(AttrIsDict,
+    iff(not Empty(UserDataType),
+      " "+iff(lSchemaName, ScriptProc(GetUserTypeSchema, Main, UserDataType), " ")+ScriptProc(GetUserTypeName, Main, UserDataType),
+      " "+iff(lSchemaName, ScriptProc(GetDictTypeSchema, Main, Column.DictTypeID), "")+"%DictName%"),
+    iff(not Empty(UserDataType),
+      " "+iff(lSchemaName, ScriptProc(GetUserTypeSchema, Main, UserDataType), " ")+ScriptProc(GetUserTypeName, Main, UserDataType),
+      iff(type="Time(p) with time zone"," Time(%length%) with time zone",
+      iff(type="Timestamp(p) with time zone"," Timestamp(%length%) with time zone",
+         iff(type="Serial",""," %typsql%"))))+
+    ScriptProc(GetArrayDims, DictTypeDims, Column.DictTypeId)
+  )+
+  iff(lAttrIsArray, ScriptProc(GetArrayDims, Main, cAttrArrDims), "")+
+  if(DefExist, " %DefValue%", "")+
+  iff(NotNull, 
+     iff(type="Serial",""," NOT NULL"),
+     "")+
+  iff(DefaultExist, iff((NOT AttrIsDict) OR (AttrIsDict AND OverrideDefault), " DEFAULT "+DefaultValue, ""), "")+
+  iff(UniqueAtr and ((not column.lUniqueGenerateUIX) or Empty(ConstraintAtrUnique)),
+    iff(ScriptProc(ConstrAfterCreateTable,Main,column,table)="N",iff(not Empty(ConstraintAtrUnique), " Constraint %ConstraintAtrUnique%", "")+" UNIQUE"+iff(not Empty(UniqueAKUIndexTablespace)," USING INDEX TABLESPACE "+qt+UniqueAKUIndexTablespace+qt,""), ""),
+  "")+
+  if(Def2Exist," %Def2Value%",""),
+  ",", "")+
+cr+")"+
+if(Empty(cInherited),""," Inherits ("+ScriptProc(GetInheritedTables, Main, cInherited)+")"+if(lWithoutOids,cr,""))+
+iff(not Empty(TableTablespace),cr+" TABLESPACE "+qt+TableTablespace+qt,"")+
+";"
++cr+
+forcol("", "", iff(UniqueAtr and ((not column.lUniqueGenerateUIX) or Empty(ConstraintAtrUnique)),
+  iff(ScriptProc(ConstrAfterCreateTable,Main,column,table)="Y","%cr%"+macro(AlterTableFromUQ), ""), ""), "", "")+
+forcol("", "", iff(UniqueAtr and column.lUniqueGenerateUIX and (not Empty(ConstraintAtrUnique)),"%cr%"+macro(CreateIndexFromUQ),"") , "", "")+cr+
+if(lPkGener and ExistPK, "-- ALTER TABLE %tablename% DROP CONSTRAINT pk_%tablename%;","")+cr+
+if(lPkGener and ExistPK, "ALTER TABLE %tablename% ADD CONSTRAINT pk_%tablename% PRIMARY KEY "+ForPkCol("(", "","%ColName%", ",", ")")+";", "")+
+cr+
+"-- ++++++++++++++++++++++++++ Fin tabla %tablename% +++++++++++++++++++++++++++++"+
+
+cr+cr+
+"-- ##ARCHIVO##grant_%TableName%##"+cr+
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+"-- SIU-Tehuelche"+cr+
+"-- Versión 4.0"+cr+
+"-- Tabla: %tablename%"+cr+
+"-- Permisos para la tabla: %tablename%_seq"+cr+
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+"ALTER TABLE "+macro(GetSchema)+"%TableName% OWNER TO postgres;%cr%"+
+"GRANT ALL ON TABLE "+macro(GetSchema)+"%TableName% TO postgres;%cr%"+
+
+cr+cr+
+
+forcol("","",
+  if(CheckExist, 
+                 "-- ##ARCHIVO##"+iff(ConstraintExist, "%constraint%", "ck_%tablename%_%Colname%")+"##"+cr+
+                 "-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+                 "-- SIU-Tehuelche"+cr+
+                 "-- Versión 4.0"+cr+
+                 "-- Tabla: %tablename%"+cr+
+                 "-- Check: "+iff(ConstraintExist, "%constraint%", "ck_%tablename%_%Colname%")+cr+
+                 "-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++%cr%","")+
+  iff(NOT AttrIsDict,
+    iff(CheckExist, "-- ALTER TABLE %tablename% DROP CONSTRAINT "+iff(ConstraintExist, "%constraint%", "ck_%tablename%_%Colname%")+";", ""),
+    iff(OverrideCheck AND CheckExist, "-- ALTER TABLE %tablename% DROP CONSTRAINT "+iff(ConstraintExist, "%constraint%", "ck_%tablename%_%Colname%")+";", "")
+  )+cr+
+  iff(NOT AttrIsDict,
+    iff(CheckExist, "ALTER TABLE %tablename% ADD CONSTRAINT "+iff(ConstraintExist, "%constraint%", "ck_%tablename%_%Colname%")+" CHECK ("+EvalCheck+");%cr%", ""),
+    iff(OverrideCheck AND CheckExist, "ALTER TABLE %tablename% ADD CONSTRAINT "+iff(ConstraintExist, "%constraint%", "ck_%tablename%_%Colname%")+" CHECK ("+EvalCheck+");%cr%", "")
+  ),
+  "", "")
+
+forcol("","",iff(type="Serial",
+"-- ##ARCHIVO##%tablename%_setval##"+cr+
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+"-- SIU-Tehuelche"+cr+
+"-- Versión 4.0"+cr+
+"-- Tabla: %tablename%"+cr+
+"-- Actualizacion Nro de Secuencia: %tablename%_seq"+cr+
+"-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"+cr+
+"SELECT setval('%tablename%_seq',(SELECT MAX(%ColName%) FROM %tablename%));%cr%",""),"","")+
+cr+cr+
+
+
+]]></VALUE>
+<LANGUAGE>0</LANGUAGE>
+<LANGUAGEWIN>---</LANGUAGEWIN>
+<CATEGORY>2</CATEGORY>
+<MAINSCRIPT>0</MAINSCRIPT>
+<EVENTSCRIPTTYPE>0</EVENTSCRIPTTYPE>
+<DESCRIPTION><![CDATA[]]></DESCRIPTION>
+<AUTHOR></AUTHOR>
+<COMPANY></COMPANY>
+<VERSION></VERSION>
+<CREATED><DATE>10/5/2018</DATE><TIME>10:43:42</TIME></CREATED>
+<MODIFIED><DATE>10/16/2018</DATE><TIME>0:00:00</TIME></MODIFIED>
+</TEMPLATE>
+</TEMPLATES>
+</SERVER>
+</SERVERS>
+</USERTEMPLATES>
+<USEREDITORS>
+<SERVERS>
+</SERVERS>
+</USEREDITORS>
+</EXPORT>

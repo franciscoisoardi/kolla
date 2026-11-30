@@ -1,0 +1,192 @@
+:root {
+ --main-color: #cc0000;
+}
+
+.login-titulo {
+    margin-top: 20vh !important;
+    margin-bottom: 6vh !important;
+}
+
+.icono-destacado {
+    color: #f4c84a !important;
+    font-size: 16px;
+}
+
+.icono-grisado-destacado {
+    color: #97a0b3 !important;
+    font-size: 16px;
+}
+
+.ef-popup img {
+    padding: 0 !important;
+}
+
+.ef-popup input {
+    width: 90%;
+    display: inline-block;
+}
+
+.ef,
+.ef-numero,
+.ef-combo,
+.ef-textarea,
+.ef-input {
+    display: block;
+    width: 100%;
+    padding: 6px 12px;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #555;
+    background-image: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+    -webkit-transition: border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
+    -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+    transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+}
+
+.ef-fecha input,
+.ef-fecha .ef-input-solo-lectura {
+    width: inherit !important;
+    display: inline-block;
+}
+
+.ef-multi-opcion {
+    text-align: inherit !important;
+}
+
+nav.navbar a.pull-right {
+    cursor: pointer !important;
+}
+
+/* PANELS */
+
+.nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover{
+
+  border-width: 2px;
+  border-bottom: none;
+}
+
+.paneles{
+  font-size: 14px;
+}
+
+.paneles .numero-paso {
+  text-align: center;
+}
+.paneles .numero-paso h1 {
+  line-height: 41px;
+  color: #e54e4e;
+}
+
+.paneles .numero-paso {
+  text-align: center;
+}
+
+.paneles .numero-paso1-gestor {
+  text-align: center;
+}
+
+.paneles .numero-paso1-gestor h1 {
+  line-height: 41px;
+  color: #cc0000;
+}
+
+.paneles .numero-paso1-gestor {
+  text-align: center;
+}
+
+.paneles .numero-paso2-gestor {
+  text-align: center;
+}
+
+.paneles .numero-paso2-gestor h1 {
+  line-height: 41px;
+  color: #bc5fd3;
+}
+
+.paneles .numero-paso2-gestor {
+  text-align: center;
+}
+
+.paneles .numero-paso3-gestor {
+  text-align: center;
+}
+
+.paneles .numero-paso3-gestor h1 {
+  line-height: 41px;
+  color: #67a911;
+}
+
+.paneles .numero-paso3-gestor {
+  text-align: center;
+}
+
+.paneles .numero-paso4-gestor {
+  text-align: center;
+}
+
+.paneles .numero-paso4-gestor h1 {
+  line-height: 41px;
+  color: #159cd6;
+}
+
+.paneles .numero-paso4-gestor {
+  text-align: center;
+}
+
+.icono-panel{
+  padding: 25%
+}
+
+.paneles{
+  font-size: 14px;
+}
+
+.step > a{
+	color:black;
+}
+.step > a:HOVER{
+	color:#cc0000;
+}
+
+/* INDEX */
+.panel1_admin {
+  background-color: #e5e5e5;
+}
+.panel2_admin {
+  background-color: #e5e5e5;
+}
+.panel3_admin {
+  background-color: #e5e5e5;
+}
+.panel4_admin {
+  background-color: #e5e5e5;
+}
+
+.panel1_gestor {
+  background-color: #e5e5e5;
+}
+.panel2_gestor {
+  background-color: #e5e5e5;
+}
+.panel3_gestor {
+  background-color: #e5e5e5;
+}
+.panel4_gestor {
+  background-color: #e5e5e5;
+}
+
+@media (max-width: 991px) {
+  .content-header > .breadcrumb {
+      background: #f5f5f5 !important;
+  }
+}
+
+label.control-label {
+	font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+	font-weight: 700 !important;
+	font-style: normal !important;
+}

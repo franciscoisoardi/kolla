@@ -1,0 +1,144 @@
+idinstitucion|cuit|nombre|nombre_corto|tipo|jurisdiccion|sigla|idpadreinstitucion|casillacorreo|clasificacion|regimen|observaciones|esuniversidad|modiuniversidad|email|web
+32||Pontificia Universidad Católica Argentina Santa María de los Buenos Aires|Católica Argentina|U|N|UCA|0|||PR||0|0|planeamiento@uca.edu.ar|www.uca.edu.ar
+33||Universidad de Buenos Aires|Buenos Aires|U|N|UBA|0|||PU||0|0|doeinfo@rec.uba.ar|http://www.uba.ar/
+34||Universidad Nacional de Catamarca|Catamarca|U|N|UNCA|0|4700||PU||0|0|privada@unca.edu.ar|http://www.unca.edu.ar/
+35||Universidad Nacional del Centro de la Provincia de Buenos Aires|Centro de la PBA|U|N|UNICEN|0|||PU||0|0|gmontar@rec.unicen.edu.ar|http://www.unicen.edu.ar
+36||Universidad Nacional del Comahue|Comahue|U|N|UNCOMAHUE|0|||PU||0|0|webinfo@uncoma.edu.ar|http://www.uncoma.edu.ar
+37||Universidad Nacional de Córdoba|Córdoba|U|N|UNC|0|||PU||0|0|rectora@unc.edu.ar|www.unc.edu.ar
+38||Universidad Nacional de Cuyo|Cuyo|U|N|UNCUYO|0|156||PU||0|0|root@raiz.uncu.edu.ar|www.uncuyo.edu.ar
+39||Universidad Nacional de Entre Ríos|Entre Ríos|U|N|UNER|0|E326||PU||0|0|webmaster@uner.edu.ar|www.uner.edu.ar
+40||Universidad Nacional de Jujuy|Jujuy|U|N|UNJu|0|||PU||0|0|orientacion@unju.edu.ar|www.unju.edu.ar
+41||Universidad Nacional de La Pampa|La Pampa|U|N|UNLPam|0|||PU||0|0|secpriv@unlpam.edu.ar|www.unlpam.edu.ar
+42||Universidad Nacional de la Patagonia San Juan Bosco|Patagonia S. J. Bosco|U|N|UNPSJB|0|786||PU||0|0|estadistica@unp.edu.ar|www.unp.edu.ar
+43||Universidad Nacional de La Plata|La Plata|U|N|UNLP|0|||PU||0|0|secretaria.academica@presi.unlp.edu.ar|http://www.unlp.edu.ar/
+44||Universidad Nacional del Litoral|Litoral|U|N|UNL|0|||PU||0|0|euaa@unl.edu.ar|http://www.unl.edu.ar
+45||Universidad Nacional de Lomas de Zamora|Lomas de Zamora|U|N|U.N.L.Z.|0|||PU||0|0|dgat@unlz.edu.ar|http://www.unlz.edu.ar/
+46||Universidad Nacional de Luján|Luján|U|N|UNLU|0|221||PU||0|0|aspirantes@unlu.edu.ar / posgrado@unlu.edu.ar|http://www.unlu.edu.ar/
+47||Universidad Nacional de Mar del Plata|Mar del Plata|U|N|UNMDP|0|7600||PU||0|0|academica@mdp.edu.ar|http://www.mdp.edu.ar/
+48||Universidad Nacional de Misiones|Misiones|U|N|UNMISIONES|0|||PU||0|0|info@unam.edu.ar|http://www.unam.edu.ar/
+49||Universidad Nacional del Nordeste|Nordeste|U|N|UNNE|0|||PU||0|0|hostmast@unne.edu.ar|http://www.unne.edu.ar/
+50||Universidad Nacional de Río Cuarto|Río Cuarto|U|N|UNRC|0|||PU||0|0|infoacad@rec.unrc.edu.ar|www.unrc.edu.ar
+51||Universidad Nacional de Rosario|Rosario|U|N|UNR|0|||PU||0|0|rector@unr.edu.ar|www.unr.edu.ar
+52||Universidad Nacional de Salta|Salta|U|N|UNSa|0|||PU||0|0|info@unsa.edu.ar|http://www.unsa.edu.ar/
+53||Universidad Nacional de San Juan|San Juan|U|N|UNSJ|0|||PU||0|0|rectorado@unsj.edu.ar|http://www.unsj.edu.ar/
+54||Universidad Nacional de San Luis|San Luis|U|N|UNSL|0|||PU||0|0|estadisticas.unsl@unsl.edu.ar|http://www.unsl.edu.ar
+55||Universidad Nacional de Santiago del Estero|Santiago del Estero|U|N|UNSE|0|||PU||0|0|mpelaez@unse.edu.ar|www.unse.edu.ar
+56||Universidad Nacional del Sur|Sur|U|N|UNS|0|8000||PU||0|0|dgae@uns.edu.ar|www.uns.edu.ar
+57||Universidad Tecnológica Nacional|Tecnológica Nacional|U|N|UTN|0|||PU||0|0|mralmandoz@rec.utn.edu.ar|www.utn.edu.ar
+58||Universidad Nacional de Tucumán|Tucumán|U|N|UNT|0|||PU||0|0|info@unt.edu.ar|www.unt.edu.ar
+59||Instituto Universitario de la Policía Federal Argentina|Policía Federal Argentina|IU|N|IUPFA|0|1424||PU||0|0|academica@universidad-policial.edu.ar|www.iupfa.edu.ar
+60||Instituto Universitario Aeronáutico|Aeronáutico|IU|N|IUA|0|||PU||0|0|sgeneral@iua.edu.ar|http://www.iua.edu.ar/
+61||Universidad Nacional de La Rioja|La Rioja|U|N|UNLAR|0|||PU||0|0|academica@unlar.edu.ar|www.unlar.edu.ar
+62||Universidad CAECE|CAECE|U|N|CAECE|0|||PR||0|0|informes@caece.edu.ar|www.ucaece.edu.ar
+64||Instituto Tecnológico de Buenos Aires|ITBA|IU|N|ITBA|0|E..M||PR||0|0|aditommaso@itba.edu.ar|http://www.itba.edu.ar
+65||Universidad Argentina de la Empresa|Argentina de la Empresa|U|N|UADE|0|||PR||0|0|admision@uade.edu.ar|www.uade.edu.ar
+66||Universidad Argentina John F. Kennedy|Argentina John F. Kennedy|U|N|UAJFK|0|||PR||0|0|info@kennedy.edu.ar|http://www.kennedy.edu.ar/
+67||Universidad Católica de Córdoba|Católica de Córdoba|U|N|UCC|0|X500||PR||0|0|info@uccor.edu.ar|www.ucc.edu.ar
+68||Universidad Católica de Cuyo|Católica de Cuyo|U|N|UCCUYO|0|||PR||0|0|pasantias@uccuyo.edu.ar|http://www.uccuyo.edu.ar
+69||Universidad Católica de La Plata|Católica de La Plata|U|N|UCALP|0|1900||PR||0|0|informes@ucalp.edu.ar|www.ucalp.edu.ar
+70||Universidad Católica de Salta|Católica de Salta|U|N|UCASAL|0|||PR||0|0|informes@ucasal.net|http://www.ucasal.net
+71||Universidad Católica de Santa Fe|Católica de Santa Fe|U|N|UCSF|0|||PR||0|0|webmaster@ucsf.edu.ar|http://www.ucsf.edu.ar/
+72||Universidad Católica de Santiago del Estero|Católica de Santiago del Estero|U|N|UCSE|0|285||PR||0|0|planeamiento@ucse.edu.ar|http://newsite.ucse.edu.ar/
+73||Universidad de Belgrano|Belgrano|U|N|UB|0|tito||PR||0|0|paola.velasco@comunidad.ub.edu.ar|http://www.ub.edu.ar/
+74||Universidad de Concepción del Uruguay|Concepción del Uruguay|U|N|UCU|0|E326||PR||0|0|info@ucu.edu.ar|www.ucu.edu.ar
+75||Universidad de Mendoza|Mendoza|U|N|UM|0|5500||PR||0|0|rectorado@um.edu.ar|www.um.edu.ar
+76||Universidad de Morón|Morón|U|N|UMORON|0|||PR||0|0|infocarreras@unimoron.edu.ar|www.unimoron.edu.ar
+77||Universidad del Aconcagua|Aconcagua|U|N|UdA|0|||PR||0|0|rectorado@uda.edu.ar|www.uda.edu.ar
+78||Universidad del Museo Social Argentino|Museo Social Argentino|U|N|UMSA|0|1042||PR||0|0|admisiones@umsa.edu.ar|www.umsa.edu.ar
+79||Universidad del Norte Santo Tomás de Aquino|Norte Santo Tomás de Aquino|U|N|UNSTA|0|||PR||0|0|info@unsta.edu.ar|http://www.unsta.edu.ar/
+80||Universidad del Salvador|Salvador|U|N|USAL|0|||PR||0|0|uds-rec@salvador.edu.ar|www.usal.edu.ar
+81||Universidad de la Marina Mercante|Marina Mercante|U|N|UDEMM|0|||PR||0|0|udemm@udemm.edu.ar|www.udemm.edu.ar
+82||Universidad Juan Agustín Maza|Juan Agustín Maza|U|N|UMAZA|0|||PR||0|0|informes@umaza.edu.ar|http://www.umaza.edu.ar
+83||Universidad Notarial Argentina|Notarial Argentina|U|N|UNA|0|||PR||0|0|secretaria@unav.edu.ar|http://www.universidadnotarial.edu.ar/
+84||Universidad Nacional de Quilmes|Quilmes|U|N|UNQ|0|||PU||0|0|info@unq.edu.ar|http://www.unq.edu.ar/
+85||Universidad Nacional de Formosa|Formosa|U|N|U.Na.F.|0|3600||PU||0|0|rector@unf.edu.ar|www.unf.edu.ar
+86||Universidad Nacional de La Matanza|La Matanza|U|N|UNLAM|0|||PU||0|0|webmaster@unlm.edu.ar|http://www.unlam.edu.ar
+87||Universidad Nacional de General Sarmiento|Gral. Sarmiento|U|N|UNGS|0|151||PU||0|0|mquereje@ungs.edu.ar|www.ungs.edu.ar
+88||Universidad Nacional de San Martín|San Martín|U|N|UNSAM|0|||PU||0|0|institucional@unsam.edu.ar|www.unsam.edu.ar
+89||Universidad Nacional de la Patagonia Austral|Patagonia Austral|U|N|UNPA|0|||PU||0|0|hrojas@unpa.edu.ar|http://www.unpa.edu.ar/
+90||Instituto Universitario del Ejército "Mayor Francisco Romero"|Instituto Univ. del Ejército|IU|N|IUE|0|||PU||0|0|informes@iue.edu.ar|www.iue.edu.ar
+91||Instituto Universitario Naval|Naval|IU|N|INUN|0|||PU||0|0|administra@inun.edu.ar, mrosabulacio@yahoo.com.ar|www.inun.edu.ar
+92||Universidad Adventista del Plata|Adventista del Plata|U|N|UAP|0|||PR||0|0|informes@uap.edu.ar|https://uap.edu.ar/
+93||Universidad Austral|Austral|U|N|UA|0|||PR||0|0|informes@austral.edu.ar|www.austral.edu.ar
+94||Universidad Champagnat|Champagnat|U|N|UCH|0|||PR||0|0|informes@uch.edu.ar|www.uch.edu.ar
+95||Universidad de Ciencias Empresariales y Sociales|Ciencias Empresariales y Sociales|U|N|UCES|0|||PR||0|0|informes@uces.edu.ar|www.uces.edu.ar
+96||Universidad de Palermo|Palermo|U|N|UP|0|||PR||0|0|informes@palermo.edu|www.palermo.edu
+97||Universidad de San Andrés|San Andrés|U|N|UDESA|0|||PR||0|0|institucionales@udesa.edu.ar|www.udesa.edu.ar
+98||Universidad Maimónides|Maimónides|U|N|UMAI|0|||PR||0|0|secplaneamiento@maimonides.edu|www.maimonides.edu
+99||Universidad Blas Pascal|Blás Pascal|U|N|UBP|0|||PR||0|0|informes@ubp.edu.ar|http://www.ubp.edu.ar/
+100||Universidad Torcuato Di Tella|Torcuato Di Tella|U|N|UTDT|0|||PR||0|0|recepcion@utdt.edu|www.utdt.edu
+101||Universidad de la Fraternidad de Agrupaciones  Santo Tomás de Aquino|FASTA|U|N|UFASTA|0|||PR||0|0|informes@ufasta.edu.ar|http://www.ufasta.edu.ar/
+102||Universidad  Favaloro|Favaloro|U|N|UF|0|||PR||0|0|secretariageneral@favaloro.edu.ar|www.favaloro.edu.ar
+103||Instituto Universitario de Ciencias de la Salud de la Fundación Barceló|Cs de la Salud de la Fundación Barceló|IU|N|IUCS|0|||PR||0|0|informesba@barcelo.edu.ar|www.barcelo.edu.ar
+104||Universidad del Centro Educativo Latinoamericano|Centro Educativo Latinoamericano|U|N|UCEL|0|||PR||0|0|secadministrativa@ucel.edu.ar|www.ucel.edu.ar
+105||Universidad del Cine|Cine|U|N|FUC|0|||PR||0|0|info@ucine.edu.ar|www.ucine.edu.ar
+106||Universidad Hebrea Argentina Bar Ilan|Bar Ilan|U|N|UHABI|0|||PR||0|0|barilan@impsat1.com.ar|
+107||Universidad Atlántida Argentina|Atlántida Argentina|U|N|UAA|0|7109||PR||0|0|universidad@atlantida.edu.ar|http://www.atlantida.edu.ar/
+108||Universidad de la Cuenca del Plata|Cuenca del Plata|U|N|UCP|0|||PR||0|0|informaciones@ucp.edu.ar|http://www.ucp.edu.ar
+109||Instituto de Altos Estudios Universitarios Fundación Banco Patricios|Banco Patricios|U|N|BANCOPATRICIOS|0|||PR||0|0||
+110||Universidad del CEMA|CEMA|U|N|UCEMA|0|C105||PR||0|0|info@ucema.edu.ar|http://www.ucema.edu.ar/
+111||Universidad de Flores|Flores|U|N|UFLO|0|||PR||0|0|informes@uflo.edu.ar|http://www.uflo.edu.ar
+112||Universidad de Congreso|Congreso|U|N|UC|0|||PR||0|0|ucongreso@ucongreso.edu.ar|http://www.ucongreso.edu.ar/
+113||Universidad Empresarial Siglo 21|Empresarial Siglo 21|U|N|UES21|0|||PR||0|0|informes@uesiglo21.edu.ar|http://www.21.edu.ar/
+672||Escuela Universitaria de Teología|Escuela Universitaria de Teología|IU|N|EUT|0|||PR||0|0|sec.academica@eut.edu.ar|http://www.cedier.org.ar/
+697||Universidad Nacional de Lanús|Lanús|U|N|UNLa|0|||PU||0|0|info@unla.edu.ar|www.unla.edu.ar
+698||Universidad Nacional de Tres de Febrero|Tres de Febrero|U|N|UNTREF|0|||PU||0|0|alumnos@untref.edu.ar|http://www.untref.edu.ar/
+699||Universidad Nacional de Villa María|Villa María|U|N|UNVM|0|||PU||0|0|informes@unvm.edu.ar|http://www.unvm.edu.ar
+740||Universidad Abierta Interamericana|Abierta Interamericana|U|N|UAI|0|1069||PR||0|0|contacto@uai.edu.ar|www.uai.edu.ar
+741||Instituto Universitario Nacional del Arte|Instituto Univ. del Arte|IU|N|UNA|0|||PU||0|0||http://www.una.edu.ar/
+922||Instituto Universitario CEMIC|CEMIC|IU|N|IUC|0|||PR||0|0|iuc@iuc.edu.ar|www.iuc.edu.ar
+923||Universidad Gastón Dachary|Gastón Dachary|U|N|UGD|0|||PR||0|0|academica@dachary.edu.ar|http://www.ugd.edu.ar/
+924||Instituto Universitario Escuela Superior de Economía y Administración de Empresas|ESEADE|IU|N|ESEADE|0|||PR||0|0|info@eseade.edu.ar|www.eseade.edu.ar
+925||Universidad ISALUD|ISALUD|U|N|ISALUD|0|||PR||0|0|informes@isalud.edu.ar|http://www.isalud.edu.ar
+2113||Instituto Universitario Italiano de Rosario|Italiano de Rosario|IU|N|IUNIR|0|-||PR||0|0|iunir@iunir.edu.ar|www.iunir.edu.ar
+2114||Instituto Universitario Escuela de Medicina del Hospital Italiano|Escuela de Medicina del Hospital Italiano|IU|N|FIUEMHI|0|||PR||0|0|instituto.universitario@hospitalitaliano.org.ar|http://www.hospitalitaliano.org.ar/educacion/index.php
+2115||Instituto Universitario ISEDET|ISEDET|IU|N|ISEDET|0|||PR||0|0|info@isedet.edu.ar|http://www.isedet.edu.ar/
+2117||Universidad Autónoma de Entre Ríos|Autónoma de Entre Ríos|U|P|UADER|0|||PU||0|0|academica@uader.edu.ar|http://www.uader.edu.ar/
+2157||Instituto Universitario de Seguridad Marítima|Seguridad Marítima|IU|N|IUSMPNA|0|||PU||0|0|secretaria.academica@iusm.edu.ar|http://www.prefecturanaval.edu.ar/iupna/
+2158||Universidad Nacional del Noroeste de la Provincia de Buenos Aires|Noroeste de la PBA|U|N|UNNOBA|0|||PU||0|0|secretariaprivada@unnoba.edu.ar|www.unnoba.edu.ar
+2159||Facultad Latinoamericana de Ciencias Sociales|FLACSO|IU|N|FLACSO|0|||IN||0|0|vroselli@flacso.org.ar|http://www.flacso.org.ar/
+2160||Universidad Nacional de Chilecito|Chilecito|U|N|UNDEC|0|||PU||0|0|cgcarreras@undec.edu.ar|www.undec.edu.ar
+2172||Universitá Degli Studi di Bologna|Bologna|U|N|UNIBO|0|1021||EX||0|0|informes@unibo.edu.ar|http://www.unibo.edu.ar/
+2302||Instituto Universitario Escuela Argentina de Negocios|Escuela Argentina de Negocios|IU|N|IUEAN|0|C105||PR||0|0|informes@iuean.edu.ar|http://www.iuean.edu.ar
+2355||Instituto Universitario de Salud Mental de la Asociación Psicoanalítica de Buenos Aires|Salud Mental de la APdeBA|IU|N|IUSAM|0|||PR||0|0|info@iusam.edu.ar|http://www.iusam.edu.ar/
+2356||Instituto Universitario del Gran Rosario|Gran Rosario|IU|N|UGR|0|||PR||0|0|estadistica@iugr.edu.ar|http://www.iugr.edu.ar/
+2417||Universidad de San Pablo - T|San Pablo|U|N|USP-T|0|||PR||0|0|ralbarracin@uspt.edu.ar|www.uspt.edu.ar
+2459||Universidad Nacional de Río Negro|Río Negro|U|N|UNRN|0|||PU||0|0|graciela@unrn.edu.ar|www.unrn.edu.ar
+2479||Instituto Universitario de Gendarmería Nacional|Gendarmería|IU|N|IUGNA|0|||PU||0|0|ayudantia_rectorado@iugna.edu.ar|http://iugna.edu.ar
+2510||Universidad Nacional del Chaco Austral|Chaco Austral|U|N|UNCAUS|0|-||PU||0|0|extensión@uncaus.edu.ar|http://www.uncaus.edu.ar/
+2523||Universidad del Este|Este|U|N|UDE|0|||PR||0|0|mgagna@ude.edu.ar|www.ude.edu.ar
+2624||Universidad Nacional Arturo Jauretche|Arturo Jauretche|U|N|UNAJ|0|CPE||PU||0|0|sabrinaiacobellis@gmail.com|www.unaj.edu.ar
+2625||Universidad Nacional de Avellaneda|Avellaneda|U|N|UNDAV|0|||PU||0|0|cvidoni@undav.edu.ar|http://www.undav.edu.ar
+2626||Universidad Nacional de Moreno|Moreno|U|N|UNM|0|||PU||0|0|info@unm.edu.ar|www.unm.edu.ar
+2631||Universidad Nacional de Villa Mercedes|Villa Mercedes|U|N|UNViMe|0|||PU||0|0|sopacremed@unvime.edu.ar|http://www.unvime.edu.ar
+2632||Universidad Nacional del Oeste|Oeste|U|N|UNO|0|Dpto||PU||0|0|academica@uno.edu.ar|www.uno.edu.ar
+2633||Universidad Nacional de Tierra del Fuego, Antártida e Islas del Atlántico Sur|Tierra del Fuego|U|N|UNTDF|0|||PU||0|0|universidadtdf@untdf.edu.ar|www.untdf.edu.ar
+2634||Universidad Nacional José C. Paz|José C. Paz|U|N|UNPAZ|0|||PU||0|0|info@unpaz.edu.ar|http://www.unpaz.edu.ar
+2745||Universidad Popular Madres de Plaza de Mayo|Madres de Plaza de Mayo|U|N|IUNMa|0|||PR||0|0|rectorado@iunma.edu.ar|http://www.iunma.edu.ar/
+2851||Universidad de San Isidro "Dr. Plácido Marín"|San Isidro|U|N|USI|0|info||PR||0|0|otero.marina@usi.edu.ar|www.usi.com.ar
+2852||Universidad Católica de las Misiones|Católica de las Misiones|U|N|UCAMI|0|||PR||0|0|sec.general@ucami.edu.ar|www.ucami.edu.ar
+2853||Universidad Metropolitana para la Educación y el Trabajo|Metropolitana|U|N|UMET|0|1044||PR||0|0|info@umet.edu.ar|www.umet.edu.ar
+2854||Instituto Universitario de Ciencias Biomédicas de Córdoba|Ciencias Biomédicas de Córdoba|IU|N|IUCBC|0|-||PR||0|0|secretaria@iucbc.edu.ar|www.iucbc.edu.ar
+2855||Instituto Universitario River Plate|River|IU|N|IURP|0|||PR||0|0|cbalfhor@iuriverplate.edu.ar|www.iuriverplate.edu.ar
+2899||Universidad Provincial del Sudoeste|Provincial del Sudoeste|U|P|UPSO|0|||PU||0|0|rectorado@upso.edu.ar|www.upso.edu.ar
+2900||Universidad Pedagógica Nacional|Pedagógica|U|N|UNIPE|0|||PU||0|0|rectorado@unipe.edu.ar|https://unipe.edu.ar
+2901||Universidad Salesiana Argentina|Salesiana|U|N|UNISAL|0|||PR||0|0|rectorado.sec@unisal.edu.ar|www.unisal.edu.ar
+2997||Universidad Nacional de Hurlingham|Hurlingham|U|N|UNAHUR|0|||PU||0|0|mariajose.rico@unahur.edu.ar|www.unahur.edu.ar
+3022||Universidad Provincial de Córdoba|Provincial de Córdoba|U|P|UPC|0|||PU||0|0|rectorado@upc.edu.ar|www.upc.edu.ar
+3074||Universidad de la Defensa Nacional|Defensa|U|N|UNDEF|0|||PU||0|0|secretaria.academica@undef.edu.ar|http://www.undef.edu.ar
+3098||Instituto Universitario Nacional de Derechos Humanos "Madres de Plaza de Mayo"|Madres de Plaza de Mayo|IU|N|IUNMa|0|||PU||0|0|rectorado@iunma.edu.ar|http://www.iunma.edu.ar/
+3101||Universidad Nacional de las Artes|Artes|U|N|UNA|0|||PU||0|0|rectorado.academica@una.edu.ar|http://www.una.edu.ar/
+3123||Universidad Nacional de San Antonio de Areco|San Antonio de Areco|U|N|UNSAdA|0|||PU||0|0|alumnos@unsada.edu.ar|www.unsada.edu.ar
+3124||Universidad Nacional de Rafaela|Rafaela|U|N|UNRaf|0|||PU||0|0|info@unraf.edu.ar|www.unraf.edu.ar
+3134||Universidad Nacional de los Comechingones|Comechingones|U|N|UNLC|0|||PU||0|0|contacto@unlc.edu.ar|http://www.unlc.edu.ar/
+3148||Universidad Provincial de Ezeiza|Provincial de Ezeiza|U|P|UPE|0|||PU||0|0|informes@upe.edu.ar|www.upe.edu.ar
+3153||Instituto Universitario Patagónico de las Artes|Patagónico de las Artes|IU|P|IUPA|0|||PU||0|0|jquilaman@iupa.edu.ar|http://iupa.edu.ar/sitio/
+3180||Universidad Nacional Raúl Scalabrini Ortiz|Scalabrini Ortiz|U|N|UNSO|0|||PU||0|0|rectorado@unsanisidro.edu.ar|https://unso.edu.ar/
+3236||Universidad Nacional del Alto Uruguay|Alto Uruguay|U|N|UNAU|0|||PU||0|0|informacion@unau.edu.ar|www.unau.edu.ar
+3517||Universidad Nacional Guillermo Brown|Guillermo Brown|U|N|UNAB|0|||PU||0|0|sec.general@unab.edu.ar|www.unab.edu.ar
+3538||Instituto Universitario de la Cooperación|Instituto de la Cooperación|IU|N|IUCOOP|0|||PR||0|0|iucoop@iucoop.edu.ar|iucoop@iucoop.edu.ar
+3575||Universidad del Chubut|Chubut|U|P|UDC|0|||PU||0|0|universidad@udc.edu.ar|http://www.udc.edu.ar/
+3745||Instituto Universitario YMCA|YMCA|IU|N|IUYMCA|0|||PR||0|0|informes@iuymca.edu.ar|http://iuymca.edu.ar/
+3981||Universidad del Gran Rosario|Gran Rosario|U|N||0|||PR||0|0|estadistica@ugr.edu.ar|http://www.ugr.edu.ar/
+4067||Instituto Universitario para el Desarrollo Productivo y Tecnológico Empresarial de la Argentina|IUDPT|IU|N|IUDPT|0|||PR||0|0|hernanagrecco@gmail.com|www.iudpt.edu.ar
+4097||Instituto Universitario CIAS|IUCIAS|IU|N|IUCIAS|0|||PR||0|0|cias@cias.org.ar|https://cias.ar/

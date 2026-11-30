@@ -1,0 +1,12 @@
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (11,'Bermudas','AM','bm');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (76,'Kazajstán','AS','kz');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (228,'Togo','AF','tg');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (248,'Seychelles','AF','sc');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (251,'Etiopía','AF','et');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (253,'Djibouti','AF','dj');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (283,'Sudán del Sur','AF','ss');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (297,'Aruba','AM','aw');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (852,'Hong Kong','AS','hk');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (855,'Camboya','AS','kh');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (970,'Palestina','AS','ps');
+INSERT INTO mug_paises (pais, nombre, continente, codigo_iso) VALUES (996,'Kirguistán','AS','kg');

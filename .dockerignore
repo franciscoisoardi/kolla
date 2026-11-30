@@ -1,0 +1,14 @@
+/bin/**
+!/bin/instalador
+
+/exportar
+
+/instalacion
+
+/logs
+
+/metadatos_compilados
+
+/temp
+
+/vendor

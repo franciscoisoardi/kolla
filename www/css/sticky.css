@@ -1,0 +1,28 @@
+/*Podria agregarse directamente como parte del manejador*/
+.shadow-button {
+    box-shadow: 0 3px 6px rgba(0,0,0,0.35), 0 3px 6px rgba(0,0,0,0.23) !important;
+}
+
+.floating-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50% !important;
+    background-color: var(--main-color) !important;
+    border-color: var(--main-color)!important;
+    color: #FFFFFF !important;
+    cursor: pointer !important;
+    font-size: 18px !important;
+}
+
+.floating-button > span > img {
+    height: 34px;
+    margin-left: -6px;
+}
+
+.no-divider{
+	text-align: right;
+	position: sticky !important;;
+	bottom: 30px;
+	width: 80px !important;
+	float: right !important;
+}

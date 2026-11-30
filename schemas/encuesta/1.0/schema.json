@@ -1,0 +1,542 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://kolla.local/schema/encuesta/1.0/schema.json",
+  "title": "Encuesta",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "encuesta",
+    "preguntas",
+    "bloques",
+    "tablas",
+    "dependencias",
+    "cuadros",
+    "cascadas",
+    "metadatos"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "encuesta": {
+      "type": "object",
+      "required": [
+        "codigo",
+        "nombre",
+        "descripcion",
+        "texto_preliminar"
+      ],
+      "properties": {
+        "codigo": {
+          "type": "string",
+          "pattern": "^E[0-9]+$"
+        },
+        "nombre": {
+          "type": "string"
+        },
+        "descripcion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "texto_preliminar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "preguntas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "codigo",
+          "nombre",
+          "componente_numero",
+          "tabla_asociada",
+          "tabla_asociada_codigo",
+          "tabla_asociada_descripcion",
+          "tabla_asociada_orden_campo",
+          "tabla_asociada_orden_tipo",
+          "unidad_gestion",
+          "descripcion_resumida",
+          "ayuda",
+          "oculta",
+          "visualizacion_horizontal",
+          "minimo_selecciones",
+          "maximo_selecciones",
+          "expandir_ayuda",
+          "utiliza_datos_tabla",
+          "intervalo_salto",
+          "dependiente_cuadro",
+          "visualizacion_interruptor",
+          "fecha_limite_inferior",
+          "fecha_limite_superior",
+          "respuesta_exclusiva",
+          "respuestas"
+        ],
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "pattern": "^P[0-9]+$"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "componente_numero": {
+            "type": "integer"
+          },
+          "tabla_asociada": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tabla_asociada_codigo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tabla_asociada_descripcion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tabla_asociada_orden_campo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tabla_asociada_orden_tipo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unidad_gestion": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "descripcion_resumida": {
+            "type": "string"
+          },
+          "ayuda": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oculta": {
+            "type": "string",
+            "enum": [
+              "S",
+              "N"
+            ]
+          },
+          "visualizacion_horizontal": {
+            "type": "string",
+            "enum": [
+              "S",
+              "N"
+            ]
+          },
+          "minimo_selecciones": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "maximo_selecciones": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "expandir_ayuda": {
+            "type": "boolean"
+          },
+          "utiliza_datos_tabla": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "S",
+                  "N"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "intervalo_salto": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "dependiente_cuadro": {
+            "type": "string",
+            "enum": [
+              "S",
+              "N"
+            ]
+          },
+          "visualizacion_interruptor": {
+            "type": "string",
+            "enum": [
+              "S",
+              "N"
+            ]
+          },
+          "fecha_limite_inferior": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fecha_limite_superior": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "respuesta_exclusiva": {
+            "type": [
+              "integer",
+              "string",
+              "null"
+            ]
+          },
+          "respuestas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "codigo",
+                "valor",
+                "orden"
+              ],
+              "properties": {
+                "codigo": {
+                  "type": "string"
+                },
+                "valor": {
+                  "type": "string"
+                },
+                "orden": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "bloques": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "codigo",
+          "nombre",
+          "orden",
+          "preguntas"
+        ],
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "descripcion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "orden": {
+            "type": "integer"
+          },
+          "preguntas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "codigo",
+                "definicion",
+                "obligatoria",
+                "orden"
+              ],
+              "properties": {
+                "codigo": {
+                  "type": "string"
+                },
+                "definicion": {
+                  "type": "string"
+                },
+                "obligatoria": {
+                  "type": "string",
+                  "enum": [
+                    "S",
+                    "N"
+                  ]
+                },
+                "orden": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tablas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nombre",
+          "descripcion",
+          "campos",
+          "datos"
+        ],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+          },
+          "descripcion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "campos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "nombre",
+                "tipo",
+                "longitud",
+                "nulo"
+              ],
+              "properties": {
+                "nombre": {
+                  "type": "string"
+                },
+                "tipo": {
+                  "type": "string"
+                },
+                "longitud": {
+                  "type": "integer"
+                },
+                "nulo": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "datos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "codigo",
+                "descripcion"
+              ],
+              "properties": {
+                "codigo": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "descripcion": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dependencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "definicion",
+          "acciones"
+        ],
+        "properties": {
+          "definicion": {
+            "type": "string",
+            "pattern": "^D[0-9]+$"
+          },
+          "acciones": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "bloque",
+                "pregunta",
+                "condicion",
+                "accion",
+                "valor",
+                "definicion_target"
+              ],
+              "properties": {
+                "bloque": {
+                  "type": "string",
+                  "pattern": "^B[0-9]+$"
+                },
+                "pregunta": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^P[0-9]+$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "condicion": {
+                  "type": "string",
+                  "enum": [
+                    "contiene",
+                    "es_igual_a",
+                    "es_distinto_de",
+                    "es_mayor_que",
+                    "es_mayor_igual_que",
+                    "es_menor_que",
+                    "es_menor_igual_que",
+                    "desde",
+                    "hasta",
+                    "entre"
+                  ]
+                },
+                "valor": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                },
+                "accion": {
+                  "type": "string",
+                  "enum": [
+                    "mostrar",
+                    "ocultar",
+                    "habilitar",
+                    "deshabilitar"
+                  ]
+                },
+                "definicion_target": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^D[0-9]+$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cuadros": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "encabezado",
+          "fila"
+        ],
+        "properties": {
+          "encabezado": {
+            "type": "string"
+          },
+          "fila": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cascadas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "disparadora",
+          "receptora"
+        ],
+        "properties": {
+          "disparadora": {
+            "type": "string"
+          },
+          "receptora": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metadatos": {
+      "type": "object",
+      "required": [
+        "exportado_por",
+        "fecha_exportacion",
+        "version_kolla"
+      ],
+      "properties": {
+        "exportado_por": {
+          "type": "string"
+        },
+        "fecha_exportacion": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version_kolla": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

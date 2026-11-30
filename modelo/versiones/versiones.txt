@@ -1,0 +1,8 @@
+
+la 3-2 tiene una definición mas rebuscada de instituciones y grupos de encuestados.
+
+la 3-3 tiene la definición final de las tablas de instituciones / grupos de encuestados / mails.
+
+la 3-4 tiene la modificación sobre el concepto de agregar la habilitación, 
+       asi un encuestado puede completar la misma encuesta en varias oportunidades.
+
