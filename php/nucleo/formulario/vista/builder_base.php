@@ -28,6 +28,7 @@ class builder_base implements vista_builder
     protected $puede_guardar;
     protected $puede_volver = true;
     protected $plantilla_css;
+    protected $es_publica = false;
 
     protected $num_encuesta = 0;
     protected $preg_calculo_anios = [];
@@ -39,7 +40,7 @@ class builder_base implements vista_builder
     protected $preguntas_con_opcion_exclusiva = [];
     protected $localidad = '';
     protected $localidad_cp = null;
-    protected $componente_actual = null;
+    protected $ayuda_en_componente = false; // El componente ya imprimió la ayuda debajo de la pregunta
     const ENCUESTA_PREINSCRIPCION = 8;
     
     public function set_paginacion($paginar, $lista_pags)
@@ -65,6 +66,11 @@ class builder_base implements vista_builder
     public function set_plantilla_css($plantilla)
     {
         $this->plantilla_css = $plantilla;
+    }
+
+    public function set_es_publica($es_publica)
+    {
+        $this->es_publica = $es_publica;
     }
 
     public function puede_volver()
@@ -175,13 +181,8 @@ class builder_base implements vista_builder
         
         echo "<div class='form-actions'>"; // Abro acciones
 
-        if (!($this instanceof builder_externos)) {
-            if ($this->puede_volver()) { // Viene de un acceso directo
-                $url = toba::vinculador()->get_url(null, '200000026');
-                $this->html_boton_volver($url, 'volver');
-            } else {
-                $this->html_boton_volver(null, 'volver');
-            }
+        if (!($this instanceof builder_externos) && !$this->es_publica) {
+            $this->html_boton_cerrar();
         }
 
         if ($this->puede_guardar) {
@@ -394,7 +395,7 @@ class builder_base implements vista_builder
         echo "<div class='form-group mb-4 ".($metadatos['hay_error'] ? 'error' : '')."' id='item_pregunta_{$metadatos['encuesta_definicion']}'>";
         
         $identificador = explode('_', $metadatos['id_html_componente']);
-        $this->componente_actual = $metadatos['componente'];
+        $this->ayuda_en_componente = false;
         switch ($metadatos['componente']) :
             case 'fecha_calculo_anios':
                 $this->preg_calculo_anios[] = [
@@ -442,7 +443,7 @@ class builder_base implements vista_builder
 	{
 		echo '</div>'; // class='controls'
         
-		if($this->componente_actual != 'radio'){
+		if (!$this->ayuda_en_componente) {
 		    if ($expandir_ayuda && isset($ayuda)) {
 		        echo "<div class='col-sm-12 help-block fst-italic fs-6 fw-light'><i class='bi bi-question-octagon'></i> $ayuda</div>";
 		    }
@@ -481,6 +482,9 @@ class builder_base implements vista_builder
 
     public function crear_respuesta(kolla_comp_encuesta $componente, $pregunta, $imprimir_respuestas_completas)
     {
+        // kolla_comp_opciones::get_html imprime la ayuda debajo de la pregunta (el deslizador lo redefine y no la imprime)
+        $this->ayuda_en_componente = $componente instanceof kolla_comp_opciones && !($componente instanceof kolla_cp_deslizador);
+
         if ($componente instanceof kolla_cp_localidad_y_cp) {
             // Seteo la localidad para usarla al momento de generar todos sus respectivos codigos postales (que será la pregunta siguiente)
             $this->localidad = $pregunta['respuestas'][0]['respuesta_valor'];
@@ -523,6 +527,16 @@ class builder_base implements vista_builder
 
         echo "<a id='btn-volver' class='btn btn-light float-start' $action name='$name'>Volver</a>";
 	}
+
+    protected function html_boton_cerrar()
+    {
+        echo "<button type='button'
+                    id='btn-cerrar'
+                    class='btn btn-light float-start'
+                    onclick=\"if (confirm('Est&aacute; por salir del formulario de encuesta sin confirmar las respuestas. &iquest;Desea continuar?')) { window.close(); }\">
+                    Cerrar
+                </button>";
+    }
 
 	protected function html_encuestas_predefinidas_js()
 	{
