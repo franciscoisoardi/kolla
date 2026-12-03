@@ -3,6 +3,7 @@
     $formulario = toba::memoria()->get_parametro('formulario');
     $habilitacion = toba::memoria()->get_parametro('habilitacion');
     $fh = toba::memoria()->get_parametro('fh');
+    $estilo = toba::memoria()->get_parametro('estilo');
 
     $builder = new builder_internos();
     $formulario_controlador = new formulario_controlador();    
@@ -29,6 +30,15 @@
     } else {
         toba::logger()->error('[ACCESO] Acceso de previsualización no válido');
         throw new toba_error('Acceso no válido');
+    }
+
+    // Estilo opcional para previsualizar (id de sge_encuesta_estilo), ej: &estilo=4
+    if (isset($estilo) && ctype_digit((string) $estilo)) {
+        if (toba::consulta_php('consultas_encuestas')->get_estilo($estilo)) {
+            $config->set_estilo($estilo);
+        } else {
+            toba::logger()->warning("[ACCESO] Estilo de previsualizacion inexistente: $estilo");
+        }
     }
 
     $config->set_vista_builder($builder);

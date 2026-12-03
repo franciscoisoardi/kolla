@@ -1,0 +1,78 @@
+/*
+ * Estilo HIBA para encuestas de Kolla.
+ * Se carga despues de bootstrap.min.css y kolla.css, por lo que pisa sus reglas.
+ * Registrado en sge_encuesta_estilo con archivo = 'kolla-hiba'.
+ */
+
+/* -- Tipografia: Fira Sans -- */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+	--hiba-font: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--bs-font-sans-serif: var(--hiba-font);
+	--bs-body-font-family: var(--hiba-font);
+
+	/* Color principal del estilo (por ahora el azul por defecto de kolla.css) */
+	--color-estilo: #0088CC;
+
+	/* Fondo del recuadro con el titulo de la encuesta */
+	--color-titulo-encuesta: #0071CE;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+.btn,
+.form-control,
+.form-select,
+.form-check-label,
+.select2-container,
+.select2-dropdown,
+.disclaimer_form {
+	font-family: var(--hiba-font);
+}
+
+/* -- Colores (ajustar --color-estilo para cambiar el tema) -- */
+.btn-primary {
+	background-color: var(--color-estilo) !important;
+	border-color: var(--color-estilo) !important;
+}
+
+/* Recuadro del titulo de la encuesta (h2 + boton del acordeon, abierto o cerrado) */
+.encuesta-titulo,
+.encuesta-titulo > .accordion-button,
+.encuesta-titulo > .accordion-button:not(.collapsed) {
+	background-color: var(--color-titulo-encuesta) !important;
+	border-color: var(--color-titulo-encuesta) !important;
+}
+
+.encuesta legend {
+	color: var(--color-estilo);
+	border-color: var(--color-estilo);
+}
+
+.etiqueta-titulo-color,
+.etiqueta-subtitulo-color {
+	color: var(--color-estilo);
+}
+
+.accordion-button:not(.collapsed),
+.accordion-header > button {
+	background-color: var(--color-estilo);
+}
+
+/* -- Cuadro de preguntas - opcion simple --
+ * La tabla trae style='text-align: center' en linea; como el td lo hereda,
+ * alcanza con definirlo en la primera columna (no hace falta !important).
+ * Se distingue del cuadro de opcion multiple porque usa radios.
+ */
+table.pregunta-cuadro:has(input[type=radio]) tbody td:first-child,
+table.pregunta-cuadro:has(input[type=radio]) thead th:first-child {
+	text-align: left;
+}
+
+/* Sin negrita dentro del cuadro (encabezados y filas); la pregunta (label) queda en negrita.
+ * Las filas traen la clase fw-semibold de Bootstrap, que usa !important. */
+table.pregunta-cuadro:has(input[type=radio]) th,
+table.pregunta-cuadro:has(input[type=radio]) td {
+	font-weight: normal !important;
+}
