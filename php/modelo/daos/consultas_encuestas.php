@@ -1076,6 +1076,31 @@ class consultas_encuestas
 
         return toba::db()->consultar_fila($sql);
 	}
+
+    /**
+     * Id del estilo con el que se previsualizan por default encuestas y formularios (HIBA).
+     * Se resuelve por archivo porque el id varia segun la instalacion.
+     */
+    static function get_estilo_preview_default()
+    {
+        $sql = "SELECT estilo FROM sge_encuesta_estilo WHERE archivo = 'kolla-hiba'";
+        $res = toba::db()->consultar_fila($sql);
+
+        return $res ? $res['estilo'] : null;
+    }
+
+    /**
+     * Agrega el parametro 'estilo' de previsualizacion por default, si el estilo existe.
+     */
+    static function agregar_estilo_preview_default(array $parametros)
+    {
+        $estilo = self::get_estilo_preview_default();
+        if ($estilo !== null) {
+            $parametros['estilo'] = $estilo;
+        }
+
+        return $parametros;
+    }
 	
 	function get_encuestas_habilitadas_hoy($externa=null)
 	{ //INTEGRAR CON LAS OTRAS CONSULTAS DE HABILITACION SI SE PUEDE

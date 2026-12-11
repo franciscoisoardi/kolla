@@ -19,9 +19,10 @@ class ci_abm_encuestas extends ci_navegacion_por_ug
         $datos = toba::consulta_php('consultas_encuestas')->get_encuestas($this->get_filtro('ug'));
 
 		$base_url = toba_http::get_protocolo().toba_http::get_nombre_servidor();
+        $parametros_preview = consultas_encuestas::agregar_estilo_preview_default([]);
         
         foreach ($datos as $i => $data) {
-            $url = $base_url.toba::vinculador()->get_url(null, '3464', ['encuesta' => $data['encuesta']]);
+            $url = $base_url.toba::vinculador()->get_url(null, '3464', ['encuesta' => $data['encuesta']] + $parametros_preview);
 
             $id = "link_$data[encuesta]";
 

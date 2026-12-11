@@ -2,7 +2,7 @@
 
     $fila = toba::memoria()->get_parametro('fila');
     $seleccion = toba_ei_cuadro::recuperar_clave_fila('38000848', $fila);
-    $url_formulario = toba_http::get_protocolo().toba_http::get_nombre_servidor().toba::vinculador()->get_url(null, '3464', ['formulario' => $seleccion['formulario']]);
+    $url_formulario = toba_http::get_protocolo().toba_http::get_nombre_servidor().toba::vinculador()->get_url(null, '3464', consultas_encuestas::agregar_estilo_preview_default(['formulario' => $seleccion['formulario']]));
 
     if (empty($seleccion)) {
         return;
